@@ -1,0 +1,863 @@
+@import "tailwindcss";
+
+:root {
+    --background: #f7f5f2;
+    --surface: #ffffff;
+    --foreground: #26252a;
+    --muted: #77747e;
+    --line: #e8e5e2;
+    --accent: #6654a3;
+    --accent-soft: #f0edf9;
+    --highlight: #e8a88f;
+    --success: #337d69;
+    --danger: #a23f4b;
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100%;
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid #9b8bd1;
+    outline-offset: 3px;
+}
+
+.site-frame {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+.site-header {
+    display: flex;
+    width: min(1160px, calc(100% - 48px));
+    min-height: 82px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.brand-mark {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--accent);
+    color: white;
+    font-size: 17px;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: #625f68;
+    font-size: 13px;
+}
+
+.site-nav a:hover,
+.nav-button:hover {
+    color: var(--accent);
+}
+
+.nav-user {
+    max-width: 150px;
+    overflow: hidden;
+    color: var(--foreground);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nav-button,
+.language-button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.nav-cta {
+    padding: 10px 14px;
+    border: 1px solid #d7d0ea;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.language-button {
+    min-width: 62px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    font-weight: 700;
+}
+
+.site-main {
+    width: min(1160px, calc(100% - 48px));
+    flex: 1;
+    margin: 0 auto;
+}
+
+.site-footer {
+    width: min(1160px, calc(100% - 48px));
+    margin: 34px auto 0;
+    padding: 20px 0 28px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.calendar-page {
+    padding: 52px 0 28px;
+}
+
+.calendar-intro {
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.calendar-intro h1 {
+    margin: 9px 0 7px;
+    font-size: clamp(28px, 4vw, 38px);
+    letter-spacing: -0.045em;
+}
+
+.calendar-intro p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.calendar-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.85fr);
+    align-items: start;
+    gap: 20px;
+}
+
+.calendar-card,
+.day-card,
+.auth-card,
+.profile-card {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 12px 34px rgb(49 39 27 / 4%);
+}
+
+.calendar-card {
+    padding: 22px;
+}
+
+.calendar-toolbar {
+    display: grid;
+    grid-template-columns: 42px 1fr 42px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.calendar-toolbar h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.icon-button {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: white;
+    color: var(--foreground);
+    cursor: pointer;
+    font-size: 25px;
+    line-height: 1;
+}
+
+.icon-button:hover {
+    border-color: #c8bee3;
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.weekday-label {
+    padding: 8px 0;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.calendar-day,
+.calendar-empty {
+    min-width: 0;
+    min-height: 72px;
+    border-radius: 12px;
+}
+
+.calendar-day {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 5px;
+    padding: 8px;
+    border: 1px solid transparent;
+    background: #faf9f8;
+    color: var(--foreground);
+    cursor: pointer;
+    text-align: left;
+    transition:
+        background 120ms ease,
+        border-color 120ms ease,
+        transform 120ms ease;
+}
+
+.calendar-day:hover {
+    transform: translateY(-1px);
+    border-color: #d8d0eb;
+    background: #f6f3fc;
+}
+
+.calendar-day.is-selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #443474;
+}
+
+.day-number {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.day-attendee-badges {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 3px;
+}
+
+.day-attendee-badge,
+.day-attendee-more {
+    display: inline-flex;
+    min-width: 0;
+    max-width: 100%;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 5px;
+    border-radius: 999px;
+    background: #f0edf9;
+    color: #55438b;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.day-attendee-badge.is-own {
+    background: #dcefe8;
+    color: #236b56;
+}
+
+.day-attendee-badge.is-unconfirmed,
+.not-yet-badge {
+    background: #fff1d6;
+    color: #805b17;
+}
+
+.day-attendee-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.day-attendee-status {
+    flex: 0 0 auto;
+    font-size: 8px;
+    font-weight: 600;
+}
+
+.day-attendee-more {
+    background: #eeeae5;
+    color: #5e5962;
+}
+
+.calendar-loading {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+.day-card {
+    padding: 22px;
+}
+
+.day-card-heading {
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.day-card-heading h2 {
+    margin: 7px 0 0;
+    font-size: 19px;
+    letter-spacing: -0.02em;
+}
+
+.empty-state,
+.sign-in-hint {
+    margin: 18px 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.attendee-list {
+    display: grid;
+    gap: 10px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.attendee-item {
+    display: grid;
+    gap: 8px;
+    padding: 11px 12px;
+    border: 1px solid #efedeb;
+    border-radius: 12px;
+    background: #fdfcfb;
+}
+
+.attendee-name {
+    display: inline-flex;
+    width: fit-content;
+    max-width: 100%;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: #f0edf9;
+    color: #55438b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.attendee-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.not-yet-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.time-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.time-chip {
+    padding: 4px 7px;
+    border-radius: 6px;
+    background: #f0edf9;
+    color: #55438b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.availability-editor {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+}
+
+.availability-editor h3 {
+    margin: 0 0 11px;
+    font-size: 13px;
+}
+
+.availability-options {
+    display: grid;
+    gap: 7px;
+}
+
+.availability-option {
+    display: flex;
+    min-height: 39px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: white;
+    color: var(--foreground);
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.availability-option:hover:not(:disabled) {
+    border-color: #c8bee3;
+    background: #faf9fe;
+}
+
+.availability-option.is-available {
+    border-color: #bedecf;
+    background: #f0f8f4;
+    color: #256b54;
+    font-weight: 700;
+}
+
+.availability-option.is-unconfirmed {
+    border-color: #ead7a9;
+    background: #fff8e9;
+    color: #805b17;
+    font-weight: 700;
+}
+
+.availability-option:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.inline-error,
+.form-error {
+    color: var(--danger);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.inline-error {
+    margin: 12px 0 0;
+}
+
+.auth-card {
+    width: min(100%, 460px);
+    margin: 62px auto 30px;
+    padding: 30px;
+}
+
+.profile-card {
+    width: min(100%, 460px);
+    margin: 62px auto 30px;
+    padding: 30px;
+}
+
+.profile-message {
+    margin: 22px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.profile-message a {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.profile-success {
+    margin: 0;
+    color: var(--success);
+    font-size: 12px;
+}
+
+.auth-heading h1 {
+    margin: 8px 0;
+    font-size: 27px;
+    letter-spacing: -0.04em;
+}
+
+.auth-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.auth-form {
+    display: grid;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.auth-form label {
+    display: grid;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.auth-form input {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #dcd9d6;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--foreground);
+}
+
+.auth-form input:focus {
+    border-color: var(--accent);
+}
+
+.auth-form small {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.pin-entry {
+    display: grid;
+    gap: 9px;
+}
+
+.pin-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pin-count,
+.pin-hint {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.pin-display {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    border: 1px solid #dcd9d6;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.pin-indicator {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #bdb8c4;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.pin-indicator.is-filled {
+    border-color: var(--accent);
+    background: var(--accent);
+}
+
+.pin-hint {
+    margin: 0;
+}
+
+.pin-keypad,
+.auth-loading-keypad {
+    display: grid;
+    width: min(100%, 300px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 4px auto 0;
+}
+
+.keypad-key {
+    display: grid;
+    min-height: 54px;
+    place-items: center;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #faf9f8;
+    color: var(--foreground);
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: 700;
+    transition:
+        border-color 120ms ease,
+        background 120ms ease,
+        transform 120ms ease;
+}
+
+.keypad-key:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: #c8bee3;
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.keypad-key:disabled {
+    cursor: default;
+    opacity: 0.55;
+}
+
+.keypad-key.keypad-action {
+    font-size: 12px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+.auth-loading {
+    display: grid;
+    gap: 13px;
+}
+
+.auth-loading-title,
+.auth-loading-copy,
+.auth-loading-field,
+.auth-loading-key {
+    display: block;
+    border-radius: 8px;
+    background: #f0eeeb;
+}
+
+.auth-loading-title {
+    width: 58%;
+    height: 30px;
+}
+
+.auth-loading-copy {
+    width: 84%;
+    height: 15px;
+    margin-bottom: 8px;
+}
+
+.auth-loading-field {
+    height: 42px;
+}
+
+.auth-loading-field.short {
+    width: 54%;
+}
+
+.auth-loading-keypad {
+    margin-top: 3px;
+}
+
+.auth-loading-key {
+    min-height: 54px;
+    border: 1px solid #efedeb;
+    background: #faf9f8;
+}
+
+.form-error {
+    margin: -4px 0 0;
+}
+
+.primary-button {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.primary-button:hover:not(:disabled) {
+    background: #55438d;
+}
+
+.primary-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.auth-submit {
+    margin-top: 2px;
+}
+
+.auth-switch {
+    margin: 21px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.auth-switch a {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+@media (max-width: 800px) {
+    .calendar-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .day-card {
+        min-height: 260px;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-header,
+    .site-main,
+    .site-footer {
+        width: min(100% - 28px, 1160px);
+    }
+
+    .site-header {
+        min-height: 70px;
+        gap: 12px;
+    }
+
+    .brand {
+        gap: 7px;
+        font-size: 12px;
+    }
+
+    .brand-mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+    }
+
+    .site-nav {
+        gap: 10px;
+        font-size: 11px;
+    }
+
+    .site-nav > a:first-child,
+    .nav-user {
+        display: none;
+    }
+
+    .nav-cta {
+        padding: 8px 10px;
+    }
+
+    .language-button {
+        min-width: auto;
+        padding: 7px 8px;
+    }
+
+    .calendar-page {
+        padding-top: 34px;
+    }
+
+    .calendar-card,
+    .day-card {
+        padding: 14px;
+        border-radius: 14px;
+    }
+
+    .calendar-grid {
+        gap: 3px;
+    }
+
+    .calendar-day,
+    .calendar-empty {
+        min-height: 54px;
+        border-radius: 8px;
+    }
+
+    .calendar-day {
+        padding: 6px;
+    }
+
+    .day-number {
+        font-size: 11px;
+    }
+
+    .calendar-day {
+        min-height: 68px;
+        padding: 5px;
+    }
+
+    .day-attendee-badge,
+    .day-attendee-more {
+        padding: 2px 4px;
+        font-size: 8px;
+    }
+
+    .auth-card,
+    .profile-card {
+        margin-top: 34px;
+        padding: 22px;
+    }
+}
